@@ -1,4 +1,4 @@
-import { spawn, spawnSync, type ChildProcess } from 'node:child_process';
+import { spawn, type ChildProcess } from 'node:child_process';
 import { createHmac, randomBytes } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { afterAll, describe, expect, it } from 'vitest';
@@ -9,18 +9,24 @@ import { afterAll, describe, expect, it } from 'vitest';
  * does NOT reveal the flag (a lab that gives the flag away teaches nothing).
  */
 const running: ChildProcess[] = [];
-afterAll(() => {
+afterAll(async () => {
   // Kill whole process trees: the XSS lab starts a browser that would outlive its parent.
-  for (const p of running) {
-    if (p.pid === undefined) continue;
-    if (process.platform === 'win32') spawnSync('taskkill', ['/pid', String(p.pid), '/T', '/F']);
-    else
+  // In parallel: taskkill takes about a second, and one per lab would outlast the hook timeout.
+  await Promise.all(
+    running.map(async ({ pid }) => {
+      if (pid === undefined) return;
+      if (process.platform === 'win32') {
+        const kill = spawn('taskkill', ['/pid', String(pid), '/T', '/F'], { stdio: 'ignore' });
+        await new Promise((resolve) => kill.on('close', resolve).on('error', resolve));
+        return;
+      }
       try {
-        process.kill(-p.pid, 'SIGKILL');
+        process.kill(-pid, 'SIGKILL');
       } catch {
         // already gone
       }
-  }
+    }),
+  );
 });
 
 async function lab(name: string, flag: string, extraEnv: Record<string, string> = {}): Promise<string> {

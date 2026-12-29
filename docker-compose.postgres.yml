@@ -40,7 +40,8 @@ services:
     mem_limit: 512m
     cpus: 1.0
     healthcheck:
-      test: ["CMD", "pg_isready", "-U", "bastion", "-d", "bastion"]
+      # TCP, not the socket: the temporary server of the first start must not count as ready.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "bastion", "-d", "bastion"]
       interval: 5s
       timeout: 3s
       retries: 20

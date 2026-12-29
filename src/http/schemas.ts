@@ -13,7 +13,7 @@ const email = z
   .trim()
   .toLowerCase()
   .max(254)
-  .pipe(z.email({ message: 'must be a valid e-mail address' }));
+  .pipe(z.email({ error: 'must be a valid e-mail address' }));
 
 // Upper bound checked before hashing: a 10 MB "password" must not reach scrypt (DoS).
 const password = z.string().min(1).max(PASSWORD_MAX * 4);
