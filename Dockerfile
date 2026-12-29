@@ -15,7 +15,7 @@
 # Resolve a digest with: docker buildx imagetools inspect <image:tag>
 
 ############################ build ############################
-FROM node:24-trixie-slim@sha256:54f84b4cf8432b21aaffd5d3ce8d41e12cea0d10d33c09d2f3c9879d49d6b446 AS build
+FROM node:24-trixie-slim@sha256:fc3d17e5f2086c620cceb5410af6a7b1e44e6e3079865fbd991101784c896fe6 AS build
 WORKDIR /src
 ENV NODE_ENV=development \
     npm_config_fund=false \
@@ -38,7 +38,7 @@ RUN npm run build \
  && cp -r dist node_modules package.json /out/
 
 ########################### runtime ###########################
-FROM gcr.io/distroless/nodejs24-debian13:nonroot@sha256:6abfcb367ebc291572c774c1592a986be2ab26a2486f73093401327495a5962a AS runtime
+FROM gcr.io/distroless/nodejs24-debian13:nonroot@sha256:5fdb66b60fd1637afb585b529db7d4a3c58df77d6deecae93e6fb918844497fe AS runtime
 
 LABEL org.opencontainers.image.title="bastion" \
       org.opencontainers.image.description="Hardened encrypted-notes API with a full DevSecOps supply chain" \
