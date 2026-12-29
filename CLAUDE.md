@@ -24,7 +24,9 @@ HMAC flags, scoreboard, TOTP MFA) → v5 isolated per-learner lab containers (sh
 shipped, ADR 0011; AI tutor to come). All six levels have a path (level 6 "Expert": race conditions,
 deserialization, advanced AD and its detection, certification prep). Heavy modules are
 optional, added per learner from the UI (ADR 0012); the first is Wazuh (level 5), whose real
-stack learners start and stop from the UI (ADR 0013). Distribution is **local only** for now (clone + Docker);
+stack learners start and stop from the UI (ADR 0013). The NIS 2 module (level 5,
+mandatory, open after `socle-securite`) states the law as of 29 Dec 2026: review it when the
+French decrees and the final ReCyF are published. Distribution is **local only** for now (clone + Docker);
 hosting comes later. Lab apps are intentionally vulnerable: they must bind to 127.0.0.1,
 stay out of `src/`, and never weaken the platform's own invariants below.
 
@@ -37,7 +39,7 @@ explain the *why* (threat, standard, trade-off), not only the *what*.
 npm ci --ignore-scripts      # never run install scripts
 npm run lint                 # ESLint strictTypeChecked + security plugin + custom SQL rules
 npm run typecheck            # tsc strict, noUncheckedIndexedAccess, exactOptionalPropertyTypes
-npm test                     # vitest (479 tests; TEST_REDIS_URL adds the Valkey store tests; TEST_DATABASE_URL (owner) + TEST_DATABASE_APP_URL (bastion_app) run them on PostgreSQL)
+npm test                     # vitest (480 tests; TEST_REDIS_URL adds the Valkey store tests; TEST_DATABASE_URL (owner) + TEST_DATABASE_APP_URL (bastion_app) run them on PostgreSQL)
 npm run test:coverage        # thresholds: lines/statements/functions 90 %, branches 80 %
 npm run check                # lint + typecheck + coverage
 npm run build && node dist/cli.js gen-secrets > .env   # local secrets (gitignored)

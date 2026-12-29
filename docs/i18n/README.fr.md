@@ -46,7 +46,7 @@ pas encore d'instance publique hébergée.
 ### Ce qui est disponible aujourd'hui
 
 Le cursus couvre six niveaux, des **Fondamentaux** à **Expert**, tous disponibles (en
-français, 50 leçons, 143 questions de quiz). Les modules pratiques lourds sont
+français, 54 leçons, 156 questions de quiz). Les modules pratiques lourds sont
 **optionnels** : chaque élève les ajoute à sa formation depuis l'interface web si sa
 machine peut les faire tourner, et en laisser un de côté ne bloque jamais le reste du
 parcours :
@@ -65,7 +65,9 @@ parcours :
 - **Niveau 5, Défense et détection** (blue team) : quoi journaliser, SIEM et
   corrélation, écrire des règles façon Sigma, lire les attaques web dans les logs,
   réponse à incident (NIST SP 800-61r3, notification RGPD sous 72 heures), premiers pas
-  en forensique (ordre de volatilité, conteneurs) ; module **Wazuh** optionnel
+  en forensique (ordre de volatilité, conteneurs) ; un module
+  **NIS 2** (qui est concerné, les dix mesures, notification en 24 h et 72 h, loi
+  française de transposition) ; module **Wazuh** optionnel
   (architecture, décodeurs et règles XML, contrôle d'intégrité des fichiers, évaluation
   de configuration CIS, réponse active et ses pièges).
 - **Niveau 6, Expert** : race conditions (TOCTOU, attaque *single-packet*) et
@@ -337,7 +339,7 @@ les logs · secrets lus depuis des fichiers plutôt que des variables d'environn
 timeouts de socket · opérations privilégiées uniquement via une CLI opérateur, jamais en
 HTTP.
 
-**459 tests, ~98 % de couverture de lignes** : la plupart sont des *cas d'abus*, pas des
+**480 tests, ~98 % de couverture de lignes** : la plupart sont des *cas d'abus*, pas des
 cas nominaux.
 
 ### Chaîne d'approvisionnement et infrastructure

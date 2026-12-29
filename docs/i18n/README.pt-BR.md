@@ -46,7 +46,7 @@ existe uma instância pública hospedada.
 ### O que já está disponível
 
 O currículo cobre seis níveis, de **Fundamentos** a **Especialista**, todos disponíveis
-(em francês, 50 lições, 143 perguntas de quiz). Os módulos práticos pesados são
+(em francês, 54 lições, 156 perguntas de quiz). Os módulos práticos pesados são
 **opcionais**: cada aluno os adiciona à sua formação pela interface web se a máquina
 aguentar, e deixar um de fora nunca bloqueia o restante da trilha:
 
@@ -65,7 +65,9 @@ aguentar, e deixar um de fora nunca bloqueia o restante da trilha:
 - **Nível 5, Defesa e detecção** (blue team): o que registrar, SIEM e correlação,
   regras no estilo Sigma, ler ataques web nos logs, resposta a incidentes (NIST SP
   800-61r3, notificação do RGPD em 72 horas), primeiros passos em perícia forense (ordem
-  de volatilidade, contêineres); módulo **Wazuh** opcional (arquitetura, decoders e
+  de volatilidade, contêineres); um módulo **NIS 2** (quem é abrangido, as dez
+  medidas, notificação em 24 e 72 horas, lei francesa de transposição); módulo
+  **Wazuh** opcional (arquitetura, decoders e
   regras XML, monitoramento de integridade de arquivos, avaliação de configuração CIS,
   resposta ativa e suas armadilhas).
 - **Nível 6, Especialista**: race conditions (TOCTOU, ataque *single-packet*) e
@@ -334,7 +336,7 @@ cabeçalhos de segurança estritos (CSP `default-src 'none'`, HSTS preload…) �
 segredos lidos de arquivos em vez de variáveis de ambiente · timeouts de socket ·
 operações privilegiadas apenas por uma CLI de operador, nunca por HTTP.
 
-**459 testes, ~98 % de cobertura de linhas**: a maioria são *casos de abuso*, não
+**480 testes, ~98 % de cobertura de linhas**: a maioria são *casos de abuso*, não
 casos de sucesso.
 
 ### Cadeia de suprimentos e infraestrutura

@@ -47,7 +47,7 @@ no existe una instancia pública alojada.
 ### Lo que ya está disponible
 
 El plan de estudios abarca seis niveles, de **Fundamentos** a **Experto**, todos
-disponibles (en francés, 50 lecciones, 143 preguntas de cuestionario). Los módulos
+disponibles (en francés, 54 lecciones, 156 preguntas de cuestionario). Los módulos
 prácticos pesados son **opcionales**: cada alumno los añade a su formación desde la
 interfaz web si su equipo puede ejecutarlos, y dejar uno fuera nunca bloquea el resto
 de la ruta:
@@ -68,7 +68,9 @@ de la ruta:
 - **Nivel 5, Defensa y detección** (blue team): qué registrar, SIEM y correlación,
   reglas al estilo Sigma, leer ataques web en los logs, respuesta a incidentes (NIST SP
   800-61r3, notificación RGPD en 72 horas), primeros pasos en análisis forense (orden de
-  volatilidad, contenedores); módulo **Wazuh** opcional (arquitectura, decodificadores y
+  volatilidad, contenedores); un módulo **NIS 2** (a quién afecta, las diez
+  medidas, notificación en 24 y 72 horas, ley francesa de transposición); módulo
+  **Wazuh** opcional (arquitectura, decodificadores y
   reglas XML, monitorización de integridad de archivos, evaluación de configuración CIS,
   respuesta activa y sus trampas).
 - **Nivel 6, Experto**: race conditions (TOCTOU, ataque *single-packet*) y
@@ -338,7 +340,7 @@ cabeceras de seguridad estrictas (CSP `default-src 'none'`, HSTS preload…) · 
 secretos leídos de archivos en vez de variables de entorno · timeouts de socket ·
 operaciones privilegiadas solo mediante una CLI de operador, nunca por HTTP.
 
-**459 pruebas, ~98 % de cobertura de líneas**: la mayoría son *casos de abuso*, no
+**480 pruebas, ~98 % de cobertura de líneas**: la mayoría son *casos de abuso*, no
 casos nominales.
 
 ### Cadena de suministro e infraestructura

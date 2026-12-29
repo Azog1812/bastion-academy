@@ -47,7 +47,7 @@ Die Plattform ist für den **lokalen Betrieb** gedacht (`git clone` + Docker). E
 ### Was heute verfügbar ist
 
 Der Lehrplan umfasst sechs Stufen, von **Grundlagen** bis **Experte**, alle verfügbar
-(auf Französisch, 50 Lektionen, 143 Quizfragen). Aufwendige Praxismodule sind
+(auf Französisch, 54 Lektionen, 156 Quizfragen). Aufwendige Praxismodule sind
 **optional**: Jede und jeder Lernende fügt sie in der Web-Oberfläche hinzu, wenn der
 eigene Rechner sie bewältigt, und ein ausgelassenes Modul sperrt nie den Rest des Pfads:
 
@@ -66,7 +66,9 @@ eigene Rechner sie bewältigt, und ein ausgelassenes Modul sperrt nie den Rest d
 - **Stufe 5, Verteidigung und Erkennung** (Blue Team): was protokolliert werden sollte,
   SIEM und Korrelation, Regeln im Sigma-Stil, Web-Angriffe in Logs lesen, Incident
   Response (NIST SP 800-61r3, DSGVO-Meldung binnen 72 Stunden), erste Schritte in der
-  Forensik (Reihenfolge der Flüchtigkeit, Container); optionales **Wazuh**-Modul
+  Forensik (Reihenfolge der Flüchtigkeit, Container); ein **NIS-2**-Modul (wer betroffen
+  ist, die zehn Maßnahmen, Meldung binnen 24 und 72 Stunden, das französische
+  Umsetzungsgesetz); optionales **Wazuh**-Modul
   (Architektur, Decoder und XML-Regeln, Integritätsüberwachung von Dateien,
   CIS-Konfigurationsprüfung, Active Response und ihre Fallen).
 - **Stufe 6, Experte**: Race Conditions (TOCTOU, Single-Packet-Angriff) und unsichere
@@ -337,7 +339,7 @@ Außerdem: scrypt (N=2¹⁷) mit transparentem Rehash · Passwortrichtlinie nach
 in Logs · Geheimnisse aus Dateien statt aus Umgebungsvariablen · Socket-Timeouts ·
 privilegierte Operationen nur über eine Betreiber-CLI, nie über HTTP.
 
-**459 Tests, ~98 % Zeilenabdeckung**: Die meisten davon sind *Missbrauchsfälle*, keine
+**480 Tests, ~98 % Zeilenabdeckung**: Die meisten davon sind *Missbrauchsfälle*, keine
 Gutfälle.
 
 ### Lieferkette & Infrastruktur

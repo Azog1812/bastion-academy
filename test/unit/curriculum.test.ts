@@ -110,6 +110,17 @@ describe('curriculum validation (fail closed at startup)', () => {
     expect(c.paths[0]?.level).toBe(1);
   });
 
+  it('the NIS 2 module opens after the basics, and its legal content is dated and sourced', () => {
+    const nis2 = loadCurriculum().modules.get('nis2');
+    expect(nis2).toMatchObject({ optional: false, prerequisites: ['socle-securite'] });
+    // The law is still moving (decrees pending): a learner must see how fresh the text is.
+    expect(nis2?.lessons[0]?.body).toMatch(/état du droit au \*\*\d{1,2} \p{L}+ 20\d\d\*\*/u);
+    for (const lesson of nis2?.lessons ?? []) {
+      expect(lesson.references.map((r) => new URL(r.url).hostname)).toContain('eur-lex.europa.eu');
+      expect(lesson.quiz.length).toBeGreaterThanOrEqual(3);
+    }
+  });
+
   it('every lab in the catalog is offered by a shipped challenge (a lab left out would be silently unreachable)', () => {
     const offered = new Set([...loadCurriculum().challenges.values()].map((c) => c.lab).filter((l) => l !== undefined));
     expect([...offered].sort()).toEqual([...LAB_IDS].sort());
