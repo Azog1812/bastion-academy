@@ -49,7 +49,7 @@ En France et dans l'Union européenne :
   dans les **72 heures** après en avoir pris connaissance (RGPD, article 33),
   et aux personnes concernées si le risque est élevé ;
 - le **CERT-FR** (ANSSI) peut être sollicité, et certaines entités régulées
-  ont des obligations de déclaration propres (directive NIS 2).
+  ont des obligations de déclaration propres (directive NIS 2) : le module NIS 2 les détaille.
 
 ## À retenir
 

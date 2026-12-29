@@ -45,7 +45,7 @@ hosted instance yet.
 ### What's available today
 
 The curriculum spans six levels, from **Fundamentals** to **Expert**, all available
-(in French, 50 lessons, 143 quiz questions). Heavy hands-on modules are **optional**:
+(in French, 54 lessons, 156 quiz questions). Heavy hands-on modules are **optional**:
 each learner adds them to their training from the web UI if their machine can run them,
 and leaving one out never locks the rest of the path:
 
@@ -63,7 +63,8 @@ and leaving one out never locks the rest of the path:
 - **Level 5, Defense and detection** (blue team): what to log, SIEM and correlation,
   writing Sigma-style rules, reading web attacks in logs, incident response (NIST SP
   800-61r3, 72-hour GDPR notification), forensics first steps (order of volatility,
-  containers); optional **Wazuh** module (architecture, decoders and XML rules,
+  containers); a **NIS 2** module (who is in scope, the ten measures, 24-hour and 72-hour
+  notification, the French transposition law); optional **Wazuh** module (architecture, decoders and XML rules,
   file integrity monitoring, CIS configuration assessment, active response and its traps).
 - **Level 6, Expert**: race conditions (TOCTOU, single-packet attack) and insecure
   deserialization (gadget chains, prototype pollution); Kerberos delegation, AD CS
@@ -316,7 +317,7 @@ generic errors with correlation ids · secret redaction in logs · secrets read 
 files rather than env vars · socket timeouts · privileged operations only via an
 operator CLI, never over HTTP.
 
-**459 tests, ~98 % line coverage**: most of them are *abuse cases*, not happy paths.
+**480 tests, ~98 % line coverage**: most of them are *abuse cases*, not happy paths.
 
 ### Supply chain & infrastructure
 

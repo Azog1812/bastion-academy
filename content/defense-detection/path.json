@@ -205,6 +205,140 @@
       ]
     },
     {
+      "id": "nis2",
+      "title": "NIS 2 : la cybersécurité devient une obligation",
+      "summary": "La directive NIS 2 et la loi française qui la transpose : qui est concerné, les dix familles de mesures, la notification en 24 et 72 heures, les sanctions, et un plan de mise en conformité qui commence par le risque réel.",
+      "prerequisites": ["socle-securite"],
+      "lessons": [
+        {
+          "id": "nis2-comprendre",
+          "title": "NIS 2 : qui est concerné ?",
+          "minutes": 20,
+          "references": [
+            { "label": "Directive (UE) 2022/2555 (NIS 2) — texte officiel", "url": "https://eur-lex.europa.eu/eli/dir/2022/2555/oj" },
+            { "label": "Vie publique — Loi du 23 décembre 2026 (résilience et cybersécurité)", "url": "https://www.vie-publique.fr/loi/295752-loi-resilience-infrastructures-critiques-cybersecurite-23-decembre-2026" },
+            { "label": "ANSSI — MesServicesCyber, espace NIS 2", "url": "https://messervices.cyber.gouv.fr/nis2" }
+          ],
+          "quiz": [
+            {
+              "id": "nis2-categorie",
+              "prompt": "Une entreprise de transport (annexe I) emploie 400 salariés. Dans quelle catégorie se trouve-t-elle ?",
+              "choices": ["Entité importante", "Entité essentielle", "Hors champ tant que l'ANSSI ne l'a pas désignée"],
+              "answer": [1]
+            },
+            {
+              "id": "nis2-taille",
+              "prompt": "Lesquels de ces acteurs sont visés quelle que soit leur taille ?",
+              "choices": ["Un fournisseur de services DNS", "Un fabricant de denrées alimentaires", "Un prestataire de services de confiance qualifié", "Une société de gestion des déchets"],
+              "answer": [0, 2]
+            },
+            {
+              "id": "nis2-sous-traitant",
+              "prompt": "Un éditeur de logiciels de 12 salariés, hors champ, a un hôpital pour client. Quel effet NIS 2 peut-elle avoir sur lui ?",
+              "choices": ["Aucun : il est sous les seuils", "L'hôpital doit sécuriser sa chaîne d'approvisionnement et peut lui imposer des exigences par contrat", "Il devient automatiquement une entité essentielle"],
+              "answer": [1]
+            }
+          ]
+        },
+        {
+          "id": "nis2-mesures",
+          "title": "Les mesures exigées et leurs preuves",
+          "minutes": 25,
+          "references": [
+            { "label": "Directive (UE) 2022/2555 (NIS 2) — texte officiel", "url": "https://eur-lex.europa.eu/eli/dir/2022/2555/oj" },
+            { "label": "ANSSI — MesServicesCyber, espace NIS 2", "url": "https://messervices.cyber.gouv.fr/nis2" },
+            { "label": "Règlement d'exécution (UE) 2024/2690", "url": "https://eur-lex.europa.eu/eli/reg_impl/2024/2690/oj" }
+          ],
+          "quiz": [
+            {
+              "id": "nis2-direction",
+              "prompt": "Que doit faire la direction d'une entité régulée ?",
+              "choices": ["Approuver les mesures de gestion du risque cyber", "Superviser leur mise en œuvre", "Se former à la cybersécurité", "Configurer elle-même le pare-feu"],
+              "answer": [0, 1, 2]
+            },
+            {
+              "id": "nis2-preuve",
+              "prompt": "Quelle est la meilleure preuve que les sauvegardes fonctionnent ?",
+              "choices": ["La facture du logiciel de sauvegarde", "Le compte rendu daté d'un test de restauration", "Une politique de sauvegarde signée"],
+              "answer": [1]
+            },
+            {
+              "id": "nis2-recyf",
+              "prompt": "Fin 2026, quel est le statut du référentiel ReCyF de l'ANSSI ?",
+              "choices": ["Une version de travail, utile pour mesurer ses écarts, qui peut encore évoluer", "Une norme ISO certifiable", "Un texte abandonné"],
+              "answer": [0]
+            }
+          ]
+        },
+        {
+          "id": "nis2-notifier-incident",
+          "title": "Notifier un incident dans les délais",
+          "minutes": 25,
+          "references": [
+            { "label": "Directive (UE) 2022/2555 (NIS 2) — texte officiel", "url": "https://eur-lex.europa.eu/eli/dir/2022/2555/oj" },
+            { "label": "CNIL — Notifier une violation de données personnelles", "url": "https://www.cnil.fr/fr/notifier-une-violation-de-donnees-personnelles" },
+            { "label": "CERT-FR", "url": "https://www.cert.ssi.gouv.fr/" }
+          ],
+          "quiz": [
+            {
+              "id": "nis2-delais",
+              "prompt": "Une entité prend connaissance d'un incident important lundi à 9 h. Quelles sont les échéances au plus tard ?",
+              "choices": ["Alerte mardi 9 h, notification jeudi 9 h", "Alerte mardi 9 h, notification vendredi 9 h", "Une seule déclaration, un mois plus tard"],
+              "answer": [0]
+            },
+            {
+              "id": "nis2-cnil",
+              "prompt": "L'incident a aussi exposé des données personnelles, avec un risque pour les personnes. Que faire ?",
+              "choices": ["Rien de plus : l'ANSSI transmet et cela suffit", "Notifier aussi la CNIL, séparément, au titre du RGPD", "Notifier la CNIL à la place de l'ANSSI"],
+              "answer": [1]
+            },
+            {
+              "id": "nis2-alerte-precoce",
+              "prompt": "À 20 heures du début de la crise, la cause est encore inconnue. Que faire ?",
+              "choices": ["Attendre d'avoir la cause pour ne pas se tromper", "Envoyer l'alerte précoce avec ce qui est connu, puis compléter dans la notification", "Attendre le rapport final"],
+              "answer": [1]
+            }
+          ]
+        },
+        {
+          "id": "nis2-mise-en-conformite",
+          "title": "Sanctions et plan de mise en conformité",
+          "minutes": 25,
+          "references": [
+            { "label": "Directive (UE) 2022/2555 (NIS 2) — texte officiel", "url": "https://eur-lex.europa.eu/eli/dir/2022/2555/oj" },
+            { "label": "Vie publique — Loi du 23 décembre 2026 (résilience et cybersécurité)", "url": "https://www.vie-publique.fr/loi/295752-loi-resilience-infrastructures-critiques-cybersecurite-23-decembre-2026" },
+            { "label": "ANSSI — MesServicesCyber, espace NIS 2", "url": "https://messervices.cyber.gouv.fr/nis2" }
+          ],
+          "quiz": [
+            {
+              "id": "nis2-plafond",
+              "prompt": "Une entité essentielle réalise 1 milliard d'euros de chiffre d'affaires annuel mondial. Quel est le plafond de l'amende ?",
+              "choices": ["7 M€", "10 M€", "20 M€"],
+              "answer": [2]
+            },
+            {
+              "id": "nis2-controle",
+              "prompt": "Quand une entité importante peut-elle être contrôlée ?",
+              "choices": ["À tout moment, par des audits réguliers", "A posteriori, si des éléments suggèrent un manquement", "Jamais"],
+              "answer": [1]
+            },
+            {
+              "id": "nis2-priorite",
+              "prompt": "Un audit relève : pas de MFA sur le VPN, des sauvegardes jamais testées, une politique de sécurité obsolète. Que traiter en premier ?",
+              "choices": ["La politique, car c'est ce que lit l'auditeur", "Le MFA et les sauvegardes, qui réduisent tout de suite les scénarios les plus probables", "Tout en même temps"],
+              "answer": [1]
+            },
+            {
+              "id": "nis2-collectivites",
+              "prompt": "En France, que risque une région qui ne respecte pas ses obligations NIS 2 ?",
+              "choices": ["La même amende qu'une entreprise", "Pas d'amende administrative, mais ses obligations demeurent", "Rien : les collectivités sont hors champ"],
+              "answer": [1]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "wazuh",
       "title": "Wazuh, un SIEM open source en entreprise",
       "summary": "Le SIEM et XDR open source le plus déployé : son architecture, ses décodeurs et ses règles XML, la surveillance d'intégrité, l'audit de configuration et la réponse active, avec ses pièges.",
